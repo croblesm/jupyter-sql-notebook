@@ -1,0 +1,19 @@
+[project]
+name = "jupyter-base"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "dotenv>=0.9.9",
+    "matplotlib>=3.10.7",
+    "mssql-python>=1.0.0",
+    "pandas>=2.3.3",
+    "rich>=14.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.1.0",
+    "uv>=0.9.10",
+]
