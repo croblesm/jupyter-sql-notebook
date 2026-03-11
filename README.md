@@ -33,10 +33,16 @@ This single command:
 
 ### 2. Configure the database connection
 
-Create a `.env` file (or edit the existing one) with your SQL Server connection string. **Use ODBC-style keywords** (required by `mssql-python`):
+Copy the example environment file and fill in your SQL Server password:
+
+```bash
+cp .env.example .env
+```
+
+Then edit `.env` and replace `<your-password>` with your actual password. The file uses **ODBC-style keywords** (required by `mssql-python`):
 
 ```
-SQL_CONNECTION_STRING="Server=localhost,1434;Database=AdventureWorksLT2022;UID=sa;PWD=YOUR_PASSWORD;Encrypt=yes;TrustServerCertificate=yes"
+SQL_CONNECTION_STRING="Server=localhost,1434;Database=AdventureWorksLT2022;UID=sa;PWD=<your-password>;Encrypt=yes;TrustServerCertificate=yes"
 ```
 
 > **Important:** Do _not_ use ADO.NET-style keywords like `Data Source`, `Initial Catalog`, `User ID`, or `Password` — the `mssql-python` driver will reject them.
@@ -79,7 +85,8 @@ From this point on, every cell you run uses T-SQL — no Python wrapping needed.
 ## Project Structure
 
 ```
-├── .env                        # Connection string (not committed to git)
+├── .env.example                # Template — copy to .env and add your password
+├── .env                        # Your actual connection string (not committed to git)
 ├── .gitignore
 ├── .python-version             # Pins the Python version
 ├── pyproject.toml              # Project metadata and dependencies
